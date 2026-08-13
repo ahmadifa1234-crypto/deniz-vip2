@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>دنیز VIP</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+:root{--bg:#f7f3ff;--card:#fff;--text:#24163a;--muted:#776b85;--primary:#6d28d9;--soft:#eee5ff;--line:#eadff5;--green:#16a34a;--red:#dc2626}
+body.dark{--bg:#15121b;--card:#211c29;--text:#f5efff;--muted:#b8adbf;--soft:#342746;--line:#40364b}
+.app{max-width:720px;margin:auto;padding:16px 15px 100px}.hero{background:linear-gradient(135deg,#6d28d9,#a855f7);color:white;border-radius:28px;padding:22px;box-shadow:0 15px 35px #6d28d933}
+.hero h1{margin:0;font-size:30px}.hero p{margin:7px 0 0;opacity:.9}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff20;border-radius:17px;padding:10px;text-align:center}.stat b{display:block;font-size:21px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.card,section{background:var(--card);border-radius:21px;box-shadow:0 7px 24px #3b07641a}.card{border:0;padding:17px;text-align:right;color:var(--text);cursor:pointer}.card .i{font-size:27px}.card h3{margin:7px 0 3px}.card small{color:var(--muted)}
+section{padding:17px;margin-top:14px}.hidden{display:none!important}h2{margin:0 0 12px;font-size:20px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:13px;font:inherit;margin:5px 0}button{border:0;border-radius:13px;padding:10px 13px;background:var(--primary);color:white;font:inherit;cursor:pointer}.ghost{background:var(--soft);color:var(--primary)}.danger{background:var(--red)}.item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.item:last-child{border:0}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;color:var(--muted);padding:14px}.bar{height:10px;background:var(--soft);border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--primary);border-radius:20px}.score{font-size:28px;font-weight:800;color:var(--primary)}.badge{padding:4px 8px;border-radius:99px;background:var(--soft);color:var(--primary);font-size:12px}
+.bottom{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(690px,calc(100% - 24px));background:var(--card);border-radius:20px;padding:8px;display:flex;justify-content:space-around;box-shadow:0 8px 30px #0002;z-index:5}.bottom button{background:transparent;color:var(--primary);padding:7px}.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#24163a;color:white;padding:10px 15px;border-radius:12px;display:none;z-index:10}
+canvas{width:100%;height:180px;background:var(--bg);border-radius:15px}.pill{display:inline-block;margin:3px;padding:7px 10px;border-radius:99px;background:var(--soft);color:var(--primary)}
+</style></head>
+<body>
+<div class="app">
+<header class="hero">
+<h1>🌸 دنیز VIP</h1><p>داشبورد شخصی درس، آزمون، هدف و برنامه‌ریزی</p>
+<div class="stats"><div class="stat"><b id="statTasks">0</b>کارهای باز</div><div class="stat"><b id="statScore">—</b>میانگین درصد</div><div class="stat"><b id="statPoints">0</b>امتیاز</div></div>
+</header>
+
+<div class="grid">
+<button class="card" onclick="page('home')"><div class="i">🏠</div><h3>داشبورد</h3><small>نمای کلی پیشرفت</small></button>
+<button class="card" onclick="page('tasks')"><div class="i">✅</div><h3>کارها</h3><small>برنامه روزانه</small></button>
+<button class="card" onclick="page('exams')"><div class="i">📊</div><h3>آزمون‌ها</h3><small>درست، غلط و درصد</small></button>
+<button class="card" onclick="page('study')"><div class="i">📚</div><h3>درس‌ها</h3><small>برنامه مطالعه</small></button>
+<button class="card" onclick="page('goals')"><div class="i">🎯</div><h3>هدف‌ها</h3><small>هفتگی و ماهانه</small></button>
+<button class="card" onclick="page('notes')"><div class="i">📝</div><h3>یادداشت</h3><small>یادداشت‌های شخصی</small></button>
+<button class="card" onclick="page('books')"><div class="i">📖</div><h3>کتاب‌ها</h3><small>کتاب‌های در حال مطالعه</small></button>
+<button class="card" onclick="page('settings')"><div class="i">⚙️</div><h3>تنظیمات</h3><small>ظاهر و اطلاعات</small></button>
+</div>
+
+<section id="home"><h2>📈 پیشرفت دنیز</h2><div class="muted">میانگین نتایج آزمون‌ها</div><div class="score" id="avg">—</div><div class="bar"><i id="avgbar" style="width:0%"></i></div><h3>🏆 آخرین نتیجه‌ها</h3><div id="recent"></div></section>
+
+<section id="tasks" class="hidden"><h2>✅ کارهای روزانه</h2><div class="row"><input id="task" placeholder="مثلاً مرور علوم"><button onclick="addTask()">افزودن</button></div><div id="tasksList"></div></section>
+
+<section id="exams" class="hidden"><h2>📊 ثبت آزمون</h2>
+<input id="examName" placeholder="نام آزمون"><div class="row"><input id="correct" type="number" min="0" placeholder="درست"><input id="wrong" type="number" min="0" placeholder="غلط"><input id="blank" type="number" min="0" placeholder="نزده"></div>
+<button onclick="addExam()">ثبت و محاسبه درصد</button><div id="examList"></div></section>
+
+<section id="study" class="hidden"><h2>📚 برنامه مطالعه</h2><div class="row"><input id="subject" placeholder="درس / موضوع"><input id="minutes" type="number" placeholder="دقیقه"><button onclick="addStudy()">افزودن</button></div><div id="studyList"></div></section>
+
+<section id="goals" class="hidden"><h2>🎯 هدف‌ها</h2><div class="row"><input id="goal" placeholder="هدف من..."><button onclick="addGoal()">افزودن</button></div><div id="goalList"></div></section>
+
+<section id="notes" class="hidden"><h2>📝 یادداشت‌ها</h2><textarea id="note" rows="5" placeholder="یادداشت..."></textarea><button onclick="addNote()">ذخیره</button><div id="noteList"></div></section>
+
+<section id="books" class="hidden"><h2>📖 کتاب‌ها</h2><div class="row"><input id="book" placeholder="نام کتاب"><button onclick="addBook()">افزودن</button></div><div id="bookList"></div></section>
+
+<section id="settings" class="hidden"><h2>⚙️ تنظیمات</h2><button onclick="toggleDark()">🌙 تغییر حالت شب</button> <button class="danger" onclick="resetAll()">پاک‌کردن همه اطلاعات</button><p class="muted">اطلاعات این برنامه در حافظه مرورگر گوشی ذخیره می‌شود و برای استفاده آفلاین طراحی شده است.</p></section>
+</div>
+<div class="bottom"><button onclick="page('home')">🏠</button><button onclick="page('tasks')">✅</button><button onclick="page('exams')">📊</button><button onclick="page('study')">📚</button><button onclick="page('settings')">⚙️</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='deniz-vip-complete-v2';
+let d=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"exams":[],"study":[],"goals":[],"notes":[],"books":[],"points":0}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(d));
+const toast=t=>{let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1400)};
+function page(id){['home','tasks','exams','study','goals','notes','books','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));render()}
+function addTask(){let v=task.value.trim();if(!v)return;d.tasks.push({t:v,done:false});task.value='';d.points+=1;save();render();toast('کار اضافه شد')}
+function addExam(){let n=examName.value.trim()||'آزمون';let c=+correct.value||0,w=+wrong.value||0,b=+blank.value||0,total=c+w+b;if(!total)return;let p=Math.max(0,((c-w/3)/total)*100);d.exams.push({n,c,w,b,p:+p.toFixed(1),date:new Date().toLocaleDateString('fa-IR')});d.points+=Math.round(p/10);examName.value=correct.value=wrong.value=blank.value='';save();render();toast('درصد محاسبه شد')}
+function addStudy(){let s=subject.value.trim();let m=+minutes.value||0;if(!s)return;d.study.push({s,m,done:false});subject.value=minutes.value='';save();render()}
+function addGoal(){let g=goal.value.trim();if(!g)return;d.goals.push({g,done:false});goal.value='';save();render()}
+function addNote(){let n=note.value.trim();if(!n)return;d.notes.push(n);note.value='';save();render();toast('ذخیره شد')}
+function addBook(){let b=book.value.trim();if(!b)return;d.books.push({b,done:false});book.value='';save();render()}
+function toggle(arr,i){arr[i].done=!arr[i].done;if(arr[i].done)d.points+=2;save();render()}
+function del(arr,i){arr.splice(i,1);save();render()}
+function resetAll(){if(confirm('همه اطلاعات پاک شود؟')){d={"tasks":[],"exams":[],"study":[],"goals":[],"notes":[],"books":[],"points":0};save();render()}}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('deniz-dark',document.body.classList.contains('dark'))}
+function render(){
+let open=d.tasks.filter(x=>!x.done).length;statTasks.textContent=open;statPoints.textContent=d.points;
+let avg=d.exams.length?d.exams.reduce((a,x)=>a+x.p,0)/d.exams.length:null;statScore.textContent=avg==null?'—':avg.toFixed(1)+'%';document.getElementById('avg').textContent=avg==null?'—':avg.toFixed(1)+'%';avgbar.style.width=(avg||0)+'%';
+tasksList.innerHTML=d.tasks.length?d.tasks.map((x,i)=>`<div class=item><span style="${x.done?'text-decoration:line-through;opacity:.6':''}">${x.t}</span><span><button onclick="toggle(d.tasks,${i})">${x.done?'↩️':'✓'}</button> <button class=danger onclick="del(d.tasks,${i})">حذف</button></span></div>`).join(''):'<div class=empty>کاری ثبت نشده.</div>';
+examList.innerHTML=d.exams.length?[...d.exams].reverse().map((x,i)=>`<div class=item><span><b>${x.n}</b><br><small>${x.c} درست · ${x.w} غلط · ${x.b} نزده · ${x.date}</small></span><span class=score>${x.p}%</span></div>`).join(''):'<div class=empty>هنوز آزمونی ثبت نشده.</div>';
+studyList.innerHTML=d.study.length?d.study.map((x,i)=>`<div class=item><span>${x.s}<br><small>${x.m} دقیقه</small></span><button onclick="toggle(d.study,${i})">${x.done?'تمام شد ✓':'انجام شد'}</button></div>`).join(''):'<div class=empty>برنامه‌ای ثبت نشده.</div>';
+goalList.innerHTML=d.goals.length?d.goals.map((x,i)=>`<div class=item><span>${x.g}</span><span><button onclick="toggle(d.goals,${i})">${x.done?'🏆':'🎯'}</button><button class=danger onclick="del(d.goals,${i})">حذف</button></span></div>`).join(''):'<div class=empty>هدف جدیدت را اضافه کن.</div>';
+noteList.innerHTML=d.notes.length?d.notes.map((x,i)=>`<div class=item><span>${x}</span><button class=danger onclick="del(d.notes,${i})">حذف</button></div>`).join(''):'<div class=empty>یادداشتی نیست.</div>';
+bookList.innerHTML=d.books.length?d.books.map((x,i)=>`<div class=item><span>${x.b}</span><button onclick="toggle(d.books,${i})">${x.done?'خوانده شد ✓':'خواندم'}</button></div>`).join(''):'<div class=empty>کتابی اضافه نشده.</div>';
+recent.innerHTML=d.exams.length?[...d.exams].reverse().slice(0,4).map(x=>`<span class=pill>${x.n}: ${x.p}%</span>`).join(''):'<div class=empty>نتیجه آزمون‌ها اینجا نمایش داده می‌شود.</div>';
+}
+if(localStorage.getItem('deniz-dark')==='true')document.body.classList.add('dark');render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
+</script></body></html>
